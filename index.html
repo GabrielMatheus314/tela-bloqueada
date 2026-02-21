@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tela 1</title>
+    <style>
+      :root {
+        --day-bg: #ffffff;
+        --day-fg: #000000;
+        --night-bg: #000000;
+        --night-fg: #ffffff;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        background: var(--day-bg);
+        color: var(--day-fg);
+        font-family: "Arial Black", Arial, sans-serif;
+      }
+
+      .screen {
+        width: 2778px;
+        height: 1284px;
+        display: grid;
+        place-items: center;
+        background: inherit;
+        color: inherit;
+      }
+
+      #digit {
+        font-size: 50vw;
+        line-height: 1;
+        font-weight: 900;
+        user-select: none;
+      }
+
+      @media (min-aspect-ratio: 2778/1284) {
+        #digit {
+          font-size: min(50vw, 1200px);
+        }
+      }
+
+      @media (max-aspect-ratio: 2778/1284) {
+        #digit {
+          font-size: min(50vh, 1200px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen" aria-label="Tela principal">
+      <span id="digit">1</span>
+    </main>
+
+    <script>
+      function isDayPeriod(now = new Date()) {
+        const totalMinutes = now.getHours() * 60 + now.getMinutes();
+        const startDay = 7 * 60; // 07:00
+        const endDay = 19 * 60; // 19:00
+        return totalMinutes >= startDay && totalMinutes <= endDay;
+      }
+
+      function applyTheme() {
+        const day = isDayPeriod();
+        document.body.style.background = day ? "#ffffff" : "#000000";
+        document.body.style.color = day ? "#000000" : "#ffffff";
+      }
+
+      applyTheme();
+      setInterval(applyTheme, 1000);
+    </script>
+  </body>
+</html>
